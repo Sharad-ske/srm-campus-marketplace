@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SRM Campus Marketplace</title>
+  <!-- Inter font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        fontFamily: {
+          'sans': ['Inter', 'sans-serif'],
+        },
+        extend: {
+          colors: {
+            srmblue: '#154fa1',
+            srmgrey: '#f5f7fa',
+            srmgreen: '#34d399',
+            srmrent: '#3b82f6'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-srmgrey min-h-screen flex flex-col">
+  <!-- Header -->
+  <nav class="w-full bg-srmblue shadow-md">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">SRM Campus Marketplace</h1>
+        <p class="text-srmgreen mt-1 md:mt-0 md:ml-2 text-base font-medium">Buy, Sell, and Rent from fellow students.</p>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Main Container -->
+  <main class="flex-1 flex flex-col items-center px-2 py-4">
+    <div class="w-full max-w-3xl">
+
+      <!-- Login Section -->
+      <section id="loginSection" class="bg-white rounded-xl shadow p-6 mb-6">
+        <h2 class="text-xl font-bold text-srmblue mb-4">Login</h2>
+        <form id="loginForm" class="space-y-4">
+          <input id="email" type="email" placeholder="Enter your SRM email" required
+            class="w-full rounded-lg border-gray-300 focus:border-srmblue focus:ring-srmblue px-3 py-2 text-gray-800" />
+          <button type="button" id="requestCodeBtn"
+            class="bg-srmblue hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold">Send Code</button>
+          <input id="otp" type="text" placeholder="Enter OTP" required
+            class="w-full rounded-lg border-gray-300 focus:border-srmblue focus:ring-srmblue px-3 py-2 text-gray-800" style="display:none;" />
+          <button type="submit" id="verifyBtn" style="display:none;"
+            class="bg-srmgreen hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold">Verify</button>
+        </form>
+      </section>
+
+      <!-- List an Item Form -->
+      <section id="listingSection" style="display:none;">
+        <div class="bg-white rounded-xl shadow p-6 mb-6">
+          <h2 class="text-xl font-bold text-srmblue mb-4">List an Item</h2>
+          <form id="listingForm" autocomplete="off">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-700 font-medium mb-1" for="itemName">Item Name</label>
+                <input required id="itemName" name="itemName" type="text"
+                  class="w-full rounded-lg border-gray-300 focus:border-srmblue focus:ring-srmblue px-3 py-2 text-gray-800"
+                  placeholder="e.g., Textbook, Bike" />
+              </div>
+              <div>
+                <label class="block text-sm text-gray-700 font-medium mb-1" for="contactInfo">Contact Info</label>
+                <input required id="contactInfo" name="contactInfo" type="text"
+                  class="w-full rounded-lg border-gray-300 focus:border-srmblue focus:ring-srmblue px-3 py-2 text-gray-800"
+                  placeholder="Email or Phone"/>
+              </div>
+              <div>
+                <label class="block text-sm text-gray-700 font-medium mb-1" for="price">Price</label>
+                <input required id="price" name="price" type="number" min="0"
+                  class="w-full rounded-lg border-gray-300 focus:border-srmblue focus:ring-srmblue px-3 py-2 text-gray-800"
+                  placeholder="₹" />
+              </div>
+              <div class="flex flex-col">
+                <label class="block text-sm text-gray-700 font-medium mb-1">Listing Type</label>
+                <div class="flex items-center space-x-4 mt-1">
+                  <label class="inline-flex items-center">
+                    <input type="radio" class="form-radio text-srmgreen" name="listingType" value="sale" checked>
+                    <span class="ml-2 text-srmblue font-semibold">For Sale</span>
+                  </label>
+                  <label class="inline-flex items-center">
+                    <input type="radio" class="form-radio text-srmrent" name="listingType" value="rent">
+                    <span class="ml-2 text-srmrent font-semibold">For Rent</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <label class="block text-sm text-gray-700 font-medium mb-1" for="description">Description</label>
+              <textarea required id="description" name="description" rows="3"
+                class="w-full rounded-lg border-gray-300 focus:border-srmblue focus:ring-srmblue px-3 py-2 text-gray-800"
+                placeholder="Brief details about the item..."></textarea>
+            </div>
+            <div class="mt-6 flex justify-end">
+              <button type="submit"
+                class="bg-srmblue hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold shadow focus:outline-none focus:ring ring-srmblue">
+                Post Listing
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Listings Display -->
+      <section>
+        <h2 class="text-xl font-bold text-srmblue mb-4">Available Listings</h2>
+        <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = 'http://localhost:8080/api';
+
+    // Helper for badge styles
+    function getBadge(listingType) {
+      if (listingType === 'sale') {
+        return '<span class="absolute left-4 top-4 px-3 py-1 rounded-full bg-srmgreen text-white font-semibold shadow text-xs">For Sale</span>';
+      }
+      return '<span class="absolute left-4 top-4 px-3 py-1 rounded-full bg-srmrent text-white font-semibold shadow text-xs">For Rent</span>';
+    }
+
+    // Render all listings
+    function renderListings(listings) {
+      const grid = document.getElementById('listingsGrid');
+      grid.innerHTML = '';
+      listings.forEach(listing => {
+        const priceTag = listing.listingType === 'rent' ? `₹${listing.price}/day` : `₹${listing.price}`;
+        const card = document.createElement('div');
+        card.className = 'relative bg-white border border-gray-200 rounded-xl shadow-lg p-5 flex flex-col';
+        card.innerHTML = `
+          ${getBadge(listing.listingType)}
+          <div class="mt-8 mb-2 flex-1">
+            <h3 class="font-bold text-lg text-srmblue">${listing.itemName}</h3>
+            <p class="text-srmblue font-semibold mt-1">${priceTag}</p>
+            <p class="text-gray-700 mt-2">${listing.description}</p>
+          </div>
+          <div class="border-t pt-3 mt-2 text-sm text-gray-600">
+            <span class="font-medium">Contact:</span> ${listing.contactInfo}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function loadListings() {
+      try {
+        const response = await fetch(`${API_BASE}/listings`, { credentials: 'include' });
+        if (!response.ok) throw new Error('Failed to fetch listings');
+        const listings = await response.json();
+        renderListings(listings);
+      } catch (error) {
+        console.error('Error loading listings:', error);
+      }
+    }
+
+    // Login flow elements
+    const loginSection = document.getElementById('loginSection');
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const requestCodeBtn = document.getElementById('requestCodeBtn');
+    const otpInput = document.getElementById('otp');
+    const verifyBtn = document.getElementById('verifyBtn');
+
+    // Listing form and section
+    const listingSection = document.getElementById('listingSection');
+    const listingForm = document.getElementById('listingForm');
+
+    // Send OTP code
+    requestCodeBtn.addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      if (!email) {
+        alert('Please enter your SRM email.');
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/request-code`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email })
+        });
+        if (!res.ok) {
+          const data = await res.json();
+          alert(data.message || 'Failed to send OTP code.');
+          return;
+        }
+        alert('OTP code sent to your email.');
+        otpInput.style.display = 'block';
+        verifyBtn.style.display = 'inline-block';
+      } catch (error) {
+        console.error('Error sending OTP:', error);
+        alert('Error sending OTP code.');
+      }
+    });
+
+    // Verify OTP and login
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const otp = otpInput.value.trim();
+      if (!email || !otp) {
+        alert('Please enter both email and OTP.');
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/verify`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, otp })
+        });
+        if (!res.ok) {
+          const data = await res.json();
+          alert(data.message || 'OTP verification failed.');
+          return;
+        }
+        // Success: hide login, show listing form, load listings
+        loginSection.style.display = 'none';
+        listingSection.style.display = 'block';
+        loadListings();
+      } catch (error) {
+        console.error('Error verifying OTP:', error);
+        alert('Error verifying OTP.');
+      }
+    });
+
+    // Handle new listing submission
+    listingForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const itemName = document.getElementById('itemName').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const contactInfo = document.getElementById('contactInfo').value.trim();
+      const price = Number(document.getElementById('price').value);
+      const listingType = document.querySelector('input[name="listingType"]:checked').value;
+      if (!itemName || !description || !contactInfo || isNaN(price) || !listingType) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/listings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ itemName, description, contactInfo, price, listingType })
+        });
+        if (!res.ok) {
+          const data = await res.json();
+          alert(data.message || 'Failed to post listing.');
+          return;
+        }
+        // Clear form inputs
+        this.reset();
+        // Reload listings
+        loadListings();
+      } catch (error) {
+        console.error('Error posting listing:', error);
+        alert('Error posting listing.');
+      }
+    });
+  </script>
+</body>
+</html>
